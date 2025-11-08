@@ -1,0 +1,16 @@
+Building a Retrieval-Augmented Generation (RAG) application with a Large Language Model (LLM) and ChromaDB is an excellent way to combine the generative power of an LLM with external, up-to-date, or proprietary data. This process typically involves a framework like LangChain to orchestrate the steps
+Here is a step-by-step example using Python, Streamlit, ChromaDB, and LangChain.
+pip install langchain langchain-chroma langchain-openai streamlit python-dotenv
+
+
+
+
+How this RAG application works
+Load and Ingest Data: The ingest_documents_to_chroma function takes our list of raw_documents, splits them into smaller, manageable chunks (which is important for larger documents), and uses the OpenAIEmbeddings model to create vector embeddings. These embeddings and the original text are stored in the vectorstore (our ChromaDB instance).
+Create Retriever: The vectorstore is turned into a retriever. This retriever is responsible for searching the ChromaDB for relevant document chunks whenever a user query is made.
+Set up LLM and RAG Chain: We initialize an LLM from OpenAI (gpt-3.5-turbo) and combine it with our retriever in a RetrievalQA chain. The chain_type="stuff" command tells LangChain to "stuff" all the retrieved documents into the LLM's prompt at once.
+Query and Generate: When a user enters a query in the Streamlit interface, the qa_chain.invoke() method does the following behind the scenes:
+It takes the user's query and finds the most relevant document chunks from the ChromaDB using the retriever.
+It constructs a new prompt for the LLM that includes both the original user query and the retrieved context from ChromaDB.
+The LLM generates a response based on this augmented prompt.
+The Streamlit app displays the generated answer and the source document chunk that was used to create it. 

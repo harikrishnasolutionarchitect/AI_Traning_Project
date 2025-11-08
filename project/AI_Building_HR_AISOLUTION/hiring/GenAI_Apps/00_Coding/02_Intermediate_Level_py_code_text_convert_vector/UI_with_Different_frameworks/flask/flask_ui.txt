@@ -1,0 +1,237 @@
+ Flask (for a custom web application)
+
+For more control over the frontend design, you can use Flask to build a web application with a simple HTML/CSS/JS frontend.
+
+Flask prerequisites
+Install Flask:
+shell
+pip install Flask
+
+Flask RAG chatbot code (flask_rag.py)
+This script uses Flask to set up a backend API. The frontend is a separate HTML file that makes a request to this API. 
+
+
+import os
+import chromadb
+from flask import Flask, render_template, request, jsonify, session
+from dotenv import load_dotenv
+from langchain.chains import ConversationalRetrievalChain
+from langchain.memory import ConversationBufferMemory
+from langchain_community.vectorstores import Chroma
+from langchain_openai import OpenAIEmbeddings, ChatOpenAI
+from langchain.text_splitter import CharacterTextSplitter
+
+# Load environment variables
+load_dotenv()
+
+# --- Initialize RAG components (same as before) ---
+app = Flask(__name__)
+app.secret_key = os.urandom(24) # Used for Flask session management
+
+# Initialize RAG components globally or in a factory function
+client = chromadb.Client()
+embeddings_model = OpenAIEmbeddings()
+llm = ChatOpenAI(temperature=0, model_name="gpt-3.5-turbo")
+
+raw_documents = [
+    "The Amazon rainforest is the world's largest tropical rainforest.",
+    "The Eiffel Tower is located in Paris, France.",
+    "Photosynthesis is the process used by plants to convert light energy into chemical energy.",
+    "The River Nile is one of the longest rivers in the world.",
+    "The Mona Lisa is a famous portrait painting by Leonardo da Vinci."
+]
+
+def ingest_documents_to_chroma(documents, client, embeddings_model):
+    text_splitter = CharacterTextSplitter(chunk_size=500, chunk_overlap=0)
+    docs = text_splitter.create_documents(documents)
+    vectorstore = Chroma.from_documents(docs, embedding=embeddings_model, client=client, collection_name="rag_documents")
+    return vectorstore
+
+vectorstore = ingest_documents_to_chroma(raw_documents, client, embeddings_model)
+retriever = vectorstore.as_retriever()
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+@app.route("/get_response", methods=["POST"])
+def get_bot_response():
+    user_message = request.json.get("message")
+    
+    # Initialize or retrieve chat history from the session
+    if "rag_chain" not in session:
+        memory = ConversationBufferMemory(memory_key="chat_history", return_messages=True)
+        rag_chain = ConversationalRetrievalChain.from_llm(llm=llm, retriever=retriever, memory=memory)
+        session["rag_chain"] = rag_chain
+    
+    rag_chain = session["rag_chain"]
+    response = rag_chain.invoke({"question": user_message})
+    return jsonify({"response": response['answer']})
+
+if __name__ == "__main__":
+    app.run(debug=True)
+
+
+
+
+Frontend HTML/CSS/JS
+Create a templates folder and an index.html file inside it. Also, create a static folder for your style.css file
+
+
+
+templates/index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask RAG Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-box" id="chat-box">
+            <div class="message assistant">
+                <p>How can I help you with these documents?</p>
+            </div>
+        </div>
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="Type your message...">
+            <button id="send-button">Send</button>
+        </div>
+    </div>
+    <script>
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+
+        function appendMessage(text, role) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', role);
+            const p = document.createElement('p');
+            p.textContent = text;
+            messageDiv.appendChild(p);
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const message = userInput.value.trim();
+            if (message === '') return;
+
+            appendMessage(message, 'user');
+            userInput.value = '';
+
+            try {
+                const response = await fetch('/get_response', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: message })
+                });
+                const data = await response.json();
+                appendMessage(data.response, 'assistant');
+            } catch (error) {
+                appendMessage('Sorry, something went wrong.', 'assistant');
+                console.error('Error:', error);
+            }
+        }
+
+        sendButton.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+static/style.css
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.chat-container {
+    width: 600px;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.chat-box {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.message {
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    border-radius: 20px;
+    max-width: 80%;
+}
+
+.user {
+    background-color: #007bff;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 5px;
+}
+
+.assistant {
+    background-color: #e9ecef;
+    color: black;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+}
+
+.input-area {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #ccc;
+}
+
+#user-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+#send-button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+
+
+How to run the Flask app
+Create the folder structure: templates/ and static/.
+Save the files in their correct locations.
+Ensure your .env file with OPENAI_API_KEY is in the same directory as flask_rag.py.
+Run the Flask script:
+shell
+python flask_rag.py
+

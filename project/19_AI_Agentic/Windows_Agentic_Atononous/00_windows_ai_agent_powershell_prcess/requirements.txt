@@ -1,0 +1,10 @@
+#pip install streamlit crewai 'crewai[tools]'
+
+streamlit 
+crewai 
+crewai[tools]
+
+# ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.          
+# gradio 5.45.0 requires pydantic<2.12,>=2.0, but you have pydantic 2.12.3 which is incompatible.
+# safety 3.6.1 requires pydantic<2.10.0,>=2.6.0, but you have pydantic 2.12.3 which is incompatible.
+# safety-schemas 0.0.14 requires pydantic<2.10.0,>=2.6.0, but you have pydantic 2.12.3 which is incompatible.

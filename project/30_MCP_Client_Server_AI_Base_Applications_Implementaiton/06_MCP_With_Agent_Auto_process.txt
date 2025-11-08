@@ -1,0 +1,70 @@
+enable mcp in vs code
+azd coding-agent config
+
+# winget (recommended on Windows 10/11)
+winget install Microsoft.AzureDeveloperCLI
+
+# OR via MSI installer (download and run interactively)
+Start-Process 'https://aka.ms/install-azd-windows' -UseBasicParsing
+
+azd --version
+
+When azd is available, run the coding-agent config step from the project root:
+# from project root (PowerShell)
+azd coding-agent config
+
+
+What to expect from azd coding-agent config:
+
+It will detect workspace files and may ask you to confirm repository root.
+It will prompt to sign-in / pick tenant/subscription if not already authenticated (az login or via the Azure extension).
+It will write local config (commonly under .azure/ or a similar folder) and may add workspace settings or recommend installing VS Code extensions.
+You may need admin/cloud permissions to register applications or resources in the selected subscription.
+If you want, I can:
+
+Create README-mcp.md with step-by-step guidance and the commands above (I recommend this if others will reproduce the setup).
+Walk through the expected prompts and example responses so you know how to answer interactive prompts.
+If you run azd coding-agent config now and paste the terminal output here, I will parse it and produce the exact follow-ups (files added, permissions required, and any fixes).
+
+
+
+================  Working process =============
+
+Open the Command Palette (Ctrl+Shift+P).
+Search for "MCP: Open Workspace Folder Configuration"   to edit the settings for your current project, or "MCP: Open User Configuration"  to set them for your entire VS Code instance.
+This will open or create an mcp.json file. Use the JSON format below as a template for your server configuration:
+
+{
+  "servers": {
+    "myLocalServer": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["/path/to/your/server.py"],
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}
+
+
+
+For a hosted (HTTP) server
+
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "myApiKey",
+      "description": "API key for my hosted server",
+      "password": true
+    }
+  ],
+  "servers": {
+    "myRemoteServer": {
+      "type": "http",
+      "url": "https://api.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:myApiKey}"
+      }
+    }
+  }
+}

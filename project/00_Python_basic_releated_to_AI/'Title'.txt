@@ -1,0 +1,7 @@
+'Title':                                                            'Director':                                       'Release Year':
+
+['Baahubali: The Beginning', 'Baahubali: The Conclusion'],          ['S.S. Rajamouli', 'S.S. Rajamouli'],               [2015, 2017],
+
+         
+         'Genre': ['Action, Drama', 'Action, Drama'],
+         'Language': ['Telugu, Tamil, Hindi', 'Telugu, Tamil, Hindi']

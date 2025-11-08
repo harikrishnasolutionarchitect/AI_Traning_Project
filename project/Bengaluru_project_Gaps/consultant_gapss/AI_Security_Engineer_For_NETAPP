@@ -1,0 +1,60 @@
+###########################################################################
+# Key Responsibilities - AI Security Engineer Position & LLM-Ops Specialist
+############################################################################
+
+
+A hands-on role focused on building and implementing security controls throughout the AI lifecycle.
+Responsibilities:
+Writing secure code for AI applications.
+Implementing security controls like authentication, access control, and encryption.
+Securing the machine learning operational pipeline (MLOps).
+Testing models against attacks like prompt injections and adversarial attacks.
+Automating monitoring for anomaly detection.
+
+
+AI Security Analyst: Blends traditional security analysis with AI tools.
+Responsibilities:
+Monitoring systems and analyzing threat patterns.
+Using AI to detect risks and unusual behavior in real-time (e.g., in financial fraud detection).
+Analyzing large datasets to identify threats.
+
+AI-Powered Threat Hunter: Proactively searches for hidden threats that traditional methods might miss.
+Responsibilities:
+Analyzing network traffic and logs to find hidden patterns.
+Using machine learning to detect sophisticated attacks and compromised accounts.
+
+Agentic AI Security Engineer: A future-oriented role focused on securing autonomous AI agents.
+Responsibilities:
+Monitoring agent behavior and establishing security baselines.
+Implementing safeguards against agents making mistakes or acting maliciously.
+Creating "kill switches" for agents that deviate from their intended behavior.
+
+Core responsibilities (across roles)
+Securing AI systems: Protects AI models and infrastructure from attacks like data poisoning and adversarial attacks.
+Protecting data: Secures sensitive training and operational data through encryption, anonymization, and access controls.
+Threat detection: Uses AI to analyze vast amounts of data to identify anomalies and threats in real-time.
+Vulnerability management: Employs AI to scan systems, triage vulnerabilities, and recommend remediation.
+Security automation: Automates responses to security incidents to reduce workload and improve response times.
+Threat hunting: Uses AI-powered tools to find and investigate advanced threats within a network.
+
+#############################################
+#Required Skills & Experience
+##############################################
+
+3–7 years of total experience, with strong recent exposure to GenAI and foundational models.
+Deep understanding of transformer architectures, attention mechanisms, and diffusion models.
+Hands-on experience with GenAI tools and APIs.
+Proficient in Python and libraries.
+Experience with Retrieval-Augmented Generation (RAG), prompt engineering, and fine-tuning LLMs.
+Exposure to vector databases
+Familiarity with cloud-native GenAI capabilities.
+
+ 
+
+##################################
+#    Qualifications
+##################################
+
+Graduate degree (Science or Engineering) from premier institutes.
+Strong communication skills (written & verbal).
+Willingness to travel for short and long term durations.

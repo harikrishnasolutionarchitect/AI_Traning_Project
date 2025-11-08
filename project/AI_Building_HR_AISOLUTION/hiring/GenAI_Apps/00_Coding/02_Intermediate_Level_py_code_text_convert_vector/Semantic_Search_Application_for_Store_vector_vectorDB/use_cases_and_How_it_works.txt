@@ -1,0 +1,13 @@
+Set up a ChromaDB collection in memory
+1)Add sample documents to the collection.
+2)Provide a Streamlit interface for users to input a query.
+3)Perform a semantic search on the ChromaDB collection.
+4)Display the most similar documents found in the database.
+
+
+How it works
+ChromaDB Setup: An in-memory ChromaDB client is created, and a collection named "my_documents" is initialized.
+Data Ingestion: A list of documents (simple sentences) is added to the collection. ChromaDB automatically handles the conversion of these text documents into vector embeddings using its default Sentence-Transformers model.
+Streamlit UI: A user interface is created with a title, a description, and a text input box for the search query.
+Semantic Search: When a user enters text, the collection.query() method is called. ChromaDB converts the query_text into an embedding and finds the most semantically similar vectors in the database.
+Display Results: The returned documents are displayed in the Streamlit app.

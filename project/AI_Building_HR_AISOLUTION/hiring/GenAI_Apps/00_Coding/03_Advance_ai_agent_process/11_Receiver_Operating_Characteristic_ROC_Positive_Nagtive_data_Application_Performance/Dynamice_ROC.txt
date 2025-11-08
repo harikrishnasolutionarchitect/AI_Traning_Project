@@ -1,0 +1,23 @@
+1) The full form of ROC is Receiver Operating Characteristic. It is a graphical plot that evaluates the performance of a binary classification system, such as a diagnostic test or machine learning model, by showing the relationship between the True Positive Rate (sensitivity) and the False Positive Rate (1-specificity) at various threshold settings.  
+Key aspects of ROC curves
+Receiver Operating Characteristic Curve:
+The term "receiver operating characteristic" was first used in the context of signal detection during World War II, referring to the ability of a "receiver" to correctly distinguish a signal from background noise. 
+Performance evaluation:
+ROC curves are used to evaluate the quality of a classification model or a diagnostic test by visualizing its performance across all possible classification thresholds. 
+True Positive Rate (TPR):
+Also known as sensitivity or recall, this measures the proportion of actual positive cases that are correctly identified as positive. 
+False Positive Rate (FPR):
+Also known as fall-out or 1-specificity, this measures the proportion of actual negative cases that are incorrectly identified as positive. 
+Applications:
+ROC curves are widely used in machine learning to compare different classifiers and find the best threshold, and in medicine to assess the accuracy of diagnostic tests. 
+Classification: ROC and AUC | Machine 
+
+
+2) what other interactive elements could be added to enhance this streamlit app?
+
+3) elaborate on how to display feature importance in the app
+
+4) how can i let users uploaded their own data for ROC analysis?
+
+
+https://www.analyticsvidhya.com/blog/2021/05/a-brief-introduction-to-building-interactive-ml-webapps-with-streamlit/

@@ -1,0 +1,47 @@
+import numpy as np
+import pandas as pd
+
+numbers_arry = np.array([1,2,3,4,5,,5])
+
+df = pd.DataFrame(numbers_array, columns=['Data'])
+print(df)
+
+
+Justification : pfx certs expire , we need to update 
+
+
+
+
+
+------------  Business ---->
+50Cr - application + AI [ML, DL]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

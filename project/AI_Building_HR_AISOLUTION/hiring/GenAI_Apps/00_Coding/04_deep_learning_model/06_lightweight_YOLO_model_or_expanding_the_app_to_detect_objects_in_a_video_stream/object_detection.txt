@@ -1,0 +1,7 @@
+1)lightweight YOLO model, or expanding the app to detect objects in a video stream
+
+2) what are some alternative to Faster R-CNN for object detection in Streamlit
+
+3) what are limitations of the app's object detection?
+
+4) tell me more about using YOLO with streamlit

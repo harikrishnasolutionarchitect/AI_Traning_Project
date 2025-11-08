@@ -1,0 +1,12 @@
+1) Would you like me to show you how to combine these two options, or perhaps provide code for a specific type of visualization, like a Plotly chart or a ROC curve?
+
+2) what other widgets handle data or model parameters besides file uploads?
+
+3) give an example of integrating plotly charts for interactive model analysis
+4) how can i cache computations for uploaded data in streamlit?
+
+
+process:
+----------
+
+That's an excellent idea. Combining widgets and a powerful visualization library like Plotly is a core part of building a great Streamlit application. Below is some example Python code for a Streamlit app that uses widgets to generate an interactive ROC curve with Plotly.

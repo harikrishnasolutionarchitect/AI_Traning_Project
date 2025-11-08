@@ -1,0 +1,13 @@
+##############################################################################################
+# Session - 29/09/2025
+##############################################################################################
+
+AI Stack Functions for AI Modules - [ ML, DL, NN, Agent AI, Multi-Agent AI]
+
+Text to Vector convertion Functions list :
+
+ 1) TfidfVectorizer()  -- Term Frequency–Inverse Document Frequency word -to - Vector
+ 2) Word2Vec()         -- TensorFlow libraries & word to Vector conversion Function
+ 3) word_tokenize()    -- word_tokenize is used to split total sentence into small words or chunks. 
+
+ --------------------

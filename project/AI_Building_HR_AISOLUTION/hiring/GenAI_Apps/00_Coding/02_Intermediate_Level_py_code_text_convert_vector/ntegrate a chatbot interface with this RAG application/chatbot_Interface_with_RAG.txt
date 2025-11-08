@@ -1,0 +1,119 @@
+Building a conversational RAG application with a chatbot interface requires two main components an interactive frontend and a backend that can handle conversational context. Streamlit has built-in components like st.chat_message and st.chat_input that are perfect for this, and LangChain provides the tools to manage the chat history. 
+Here is an updated rag_app.py script that adds a full chatbot interface using Streamlit and ensures conversational memory is maintained with LangChain
+
+
+Step 1: Install the required libraries
+Make sure you have all the necessary libraries installed:
+
+pip install langchain langchain-chroma langchain-openai streamlit python-dotenv
+
+Step 2: Set up your environment
+If you haven't already, create a .env file in your project directory and add your OpenAI API key. 
+OPENAI_API_KEY="your_openai_api_key_here"
+
+
+Step 3: Write the RAG chatbot code
+python
+import streamlit as st
+import chromadb
+from langchain_community.vectorstores import Chroma
+from langchain_openai import OpenAIEmbeddings, ChatOpenAI
+from langchain.chains import ConversationalRetrievalChain
+from langchain.text_splitter import CharacterTextSplitter
+from langchain.memory import ConversationBufferMemory
+from dotenv import load_dotenv
+import os
+
+# Load environment variables from .env file
+load_dotenv()
+
+# --- Initialize ---
+# In-memory ChromaDB client
+client = chromadb.Client()
+
+# OpenAI Embedding Model
+embeddings_model = OpenAIEmbeddings()
+
+# OpenAI Chat Model
+llm = ChatOpenAI(temperature=0, model_name="gpt-3.5-turbo")
+
+# --- Ingestion Pipeline (same as before) ---
+def ingest_documents_to_chroma(documents, client, embeddings_model):
+    """Chunks documents and stores them in ChromaDB."""
+    text_splitter = CharacterTextSplitter(chunk_size=500, chunk_overlap=0)
+    docs = text_splitter.create_documents(documents)
+    
+    # Create a new ChromaDB vector store from the documents
+    vectorstore = Chroma.from_documents(
+        docs, 
+        embedding=embeddings_model, 
+        client=client, 
+        collection_name="rag_documents"
+    )
+    return vectorstore
+
+# Sample documents for our knowledge base
+raw_documents = [
+    "The Amazon rainforest is the world's largest tropical rainforest.",
+    "The Eiffel Tower is located in Paris, France.",
+    "Photosynthesis is the process used by plants to convert light energy into chemical energy.",
+    "The River Nile is one of the longest rivers in the world.",
+    "The Mona Lisa is a famous portrait painting by Leonardo da Vinci."
+]
+
+# Ingest our documents
+vectorstore = ingest_documents_to_chroma(raw_documents, client, embeddings_model)
+
+# Create a retriever from the vector store
+retriever = vectorstore.as_retriever()
+
+# --- Streamlit Chat Interface ---
+st.title("RAG Application with Chat History")
+st.write("This chatbot remembers previous conversations.")
+
+# Initialize chat history in session state
+if "messages" not in st.session_state:
+    st.session_state.messages = [{"role": "assistant", "content": "How can I help you with these documents?"}]
+    # Initialize the RAG chain with memory only once
+    st.session_state.rag_chain = ConversationalRetrievalChain.from_llm(
+        llm=llm,
+        retriever=retriever,
+        memory=ConversationBufferMemory(memory_key="chat_history", return_messages=True)
+    )
+
+# Display chat messages from history on app rerun
+for message in st.session_state.messages:
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
+
+# Accept user input
+if prompt := st.chat_input("What is up?"):
+    # Add user message to chat history
+    st.session_state.messages.append({"role": "user", "content": prompt})
+    # Display user message in chat message container
+    with st.chat_message("user"):
+        st.markdown(prompt)
+
+    # Display assistant response in chat message container
+    with st.chat_message("assistant"):
+        with st.spinner("Thinking..."):
+            response = st.session_state.rag_chain.invoke({"question": prompt})
+            st.markdown(response['answer'])
+    
+    # Add assistant response to chat history
+    st.session_state.messages.append({"role": "assistant", "content": response['answer']})
+
+Use code with caution.
+
+How this RAG chatbot works
+State Management: Streamlit's st.session_state is used to store the chat history and the RAG chain. This is crucial for making the application conversational, as the state is preserved across user interactions.
+Conversational Chain: We switch from RetrievalQA to ConversationalRetrievalChain. This LangChain chain is specifically designed for multi-turn conversations and automatically manages the chat history.
+Memory: The ConversationBufferMemory is integrated into the chain. This object stores the conversation history and passes it to the LLM, allowing it to understand the context of follow-up questions.
+Chat Interface:
+The script initializes the chat by checking if messages exist in the session state. If not, it adds a greeting message from the assistant.
+It then iterates through st.session_state.messages to display the chat history on each rerun.
+st.chat_input creates a persistent input box at the bottom of the page.
+When the user submits a message, the prompt variable is populated, and the new message is added to the session state and displayed.
+The rag_chain.invoke method is called with the user's question, and the response is displayed using st.chat_message("assistant"). 
+With this setup, you now have a full RAG-powered chatbot that remembers the conversation and responds based on the provided documents. If you'd like, I can show you how to enhance this further, perhaps by allowing users to upload their own documents (like a PDF) to the RAG system. Would you be interested in that?
+

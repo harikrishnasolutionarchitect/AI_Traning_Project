@@ -1,0 +1,1 @@
+https://www.geeksforgeeks.org/python/login-and-registration-project-using-flask-and-mysql/

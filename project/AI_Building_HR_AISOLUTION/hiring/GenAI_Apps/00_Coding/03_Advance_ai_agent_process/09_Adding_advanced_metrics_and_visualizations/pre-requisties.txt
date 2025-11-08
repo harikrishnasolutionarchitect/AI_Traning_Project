@@ -1,0 +1,6 @@
+code explain
+
+Code explanation
+st.metric(): This widget is perfect for displaying Key Performance Indicators (KPIs) like accuracy, precision, or F1-score.
+st.pyplot(): Renders a Matplotlib plot in your Streamlit app, allowing you to create complex visualizations like confusion matrices.
+Other libraries: You can also use libraries like Plotly or Seaborn for even more interactive or advanced charts with st.plotly_chart().

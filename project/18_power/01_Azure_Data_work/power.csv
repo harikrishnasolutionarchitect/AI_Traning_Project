@@ -1,0 +1,41 @@
+new-item -path .\power.csv -type file
+new-item -path .\power.csv -type file
+"new-item -path .\power.csv -type file"|add-content -path .\power.csv
+Get-Service | Where-Object {$_.Status -eq "Running"} |select-object -first 5
+get-service |where-object {$_.status -eq 'running'}| select-object -last 50
+
+
+Get-Service | Where-Object {$_.Status -eq "Running"} |select-object -first 5
+get-service |where-object {$_.status -eq 'running'}| 
+get-service |where-object {$_.status -eq 'running'}| select-object -first 5
+get-service |where-object {$_.status -eq 'running'}| select-object -last 10
+
+new-item -type file -path .\all-process_list.csv
+new-item -type file -path .\all-process_list.csv
+Get-Process | Sort-Object -Property CPU |add-content -path .\all-process_list.csv
+
+
+----------------
+
+only noun 
+
+get-command -noun service 
+
+only verb 
+get-command -verb update
+
+get-command -verb update
+get-command -verb get
+get-command -verb get
+get-command -verb get | select-object -first 10
+get-command -verb get | select-object -last 10
+get-command -verb get | select-object -first 10
+get-command -verb get | select-object -first 10 | add-content -path .\power.csv
+get-command -verb get | select-object -first 10 | add-content -path .\power.csv
+get-command -verb get | select-object -first 10 | add-content -path .\power.csv
+get-command -verb get | select-object -first 10 | add-content -path .\power.csv
+get-command -verb get | select-object -first 10 | add-content -path .\power.csv
+get-command -verb get | select-object -first 10 | add-content -path .\power.csv
+get-command -verb get | select-object -first 10 | add-content -path .\power.csv
+get-command -verb get | select-object -first 10 | add-content -path .\power.csv
+get-command -verb get | select-object -first 10 | add-content -path .\power.csv

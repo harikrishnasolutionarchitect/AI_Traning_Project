@@ -1,0 +1,47 @@
+Technical Skills --- AI  -- full stack 
+
+1) Plan A                                                                              |  2) Plan B
+                                                                                       |
+Coding(AI[ML,DL, neural network, AI-Agent]-python-coding) - Authen, authro, security   |     AI - Implement   (ML,DL, neural network, AI-Agent)              
+                                                                                       |
+                                                                                       |
+=====================================================================================================================================================
+
+3) Plan C                                                                              | 4) Plan D
+                                                                                       |
+Automation   -   DevOps/MLOps/DLOps/NNOps/LLMOps                                              Cloud --On-Prem - AI
+(ML,DL, neural network, AI-Agent)     -- AI                                                 (ML,DL, neural network, AI-Agent) 
+
+
+=====================================================================================================================================================
+
+Soft SKills
+
+English
+Hindi
+Marati
+Spanish
+
+
+=====================================================================================================================================================
+
+Advance AI Aspects 
+
+Text Based extraction
+Image processing
+video processing
+Object detection
+
+sept---3m, 6m, 1yr --> 40% --->> 1.3y, 1.6y, 2yr --> 
+
+20% --> 80%
+
+
+
+funtion,
+ar funtion
+pass values / output -- other programs
+
+lib -- 
+
+

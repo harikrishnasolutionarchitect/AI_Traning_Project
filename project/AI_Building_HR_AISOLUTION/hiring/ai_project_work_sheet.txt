@@ -1,0 +1,31 @@
+python run commands
+
+
+PS C:\Users\hapalakila\Downloads\AI_Building\AI_Banking_Applications> python.exe -m streamlit run .\app.py
+You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://192.168.1.10:8501
+
+  Stopping...
+
+st.image("https://hr-aisolutions.com/wp-content/uploads/2024/06/cropped-HR-AI-Solutions-Logo-1.png", width=200)
+#st.image(os.path.join(os.getcwd(), "static", "Train_on_sept_5th.jpg"))
+
+
+
+##############  Chat-UI - Work ####################
+
+https://www.youtube.com/watch?v=jYY24eNTYNg -- chatui implementation process
+
+https://github.com/aswintechguy/Python-Projects/blob/main/Chatbot%20Application/Chatbot%20Application%20-%20Chatterbot.ipynb
+
+
+1) st.selectbox()
+https://docs.streamlit.io/develop/api-reference/widgets/st.selectbox
+
+
+2) navigation bar with multiple pages
+https://www.youtube.com/watch?v=8b3pQhNV3aA
+
+

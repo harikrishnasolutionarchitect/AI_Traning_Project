@@ -1,0 +1,7 @@
+networkx
+agraph
+Node
+Edge
+Config
+streamlit_agraph
+spacy

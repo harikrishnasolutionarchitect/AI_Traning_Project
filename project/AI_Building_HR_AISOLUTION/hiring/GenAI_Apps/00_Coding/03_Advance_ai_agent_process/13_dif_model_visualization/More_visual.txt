@@ -1,0 +1,7 @@
+1)I can help with other types of visualizations, like bar charts or geographical plots, or create a more complex dashboard with multiple charts and filters. Would you like me to put together some options for other interactive charts you could add?
+
+2)Elabore on how to customize the streamlit theme for plotly charts
+
+3) tell me more about how i can customize the charts appearance
+
+4) what other python libraries are used for data visualization in streamlit apps besides plotly?

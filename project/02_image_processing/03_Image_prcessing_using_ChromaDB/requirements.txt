@@ -1,0 +1,9 @@
+streamlit
+chromadb
+Pillow
+numpy
+opencv-python
+scikit-learn
+tqdm
+sentence-transformers
+#unsupervised_model

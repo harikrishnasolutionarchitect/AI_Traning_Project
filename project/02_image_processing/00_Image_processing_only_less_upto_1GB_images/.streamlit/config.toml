@@ -1,0 +1,2 @@
+[server]
+maxUploadSize = 10000  # Sets the limit to 10GB

@@ -1,0 +1,34 @@
+List of Questions - for Interview Screening
+
+1) Write a program to add 2 numbers
+2) Write a program to add 3 numbers
+3) Write a program to add n numbers
+
+4) Write a small program as per client requirement
+5) Daily basic / Standard program as per client requirement
+
+6) Write a program for adding strings / names 
+7) write a program for adding two strings 
+
+8) Write a program for Reverse a string
+
+
+Write a
+
+a="Write"
+b="a"
+adding = a + b
+print(adding)
+
+------------
+
+
+a="Hruday"
+b="malla"
+adding = a + b
+print(adding)
+
+--------------
+
+
+

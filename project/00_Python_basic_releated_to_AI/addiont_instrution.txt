@@ -1,0 +1,7 @@
+1) please review the previous addition of number program
+2) ask 2 input number from user...??
+3) ask operation type from user...??
+4) print output 
+5) save output in any file -- txt, csv, pdf, html, xml
+6) save file in C:\Downloads
+7) share file in gmail and ask user for gmail id

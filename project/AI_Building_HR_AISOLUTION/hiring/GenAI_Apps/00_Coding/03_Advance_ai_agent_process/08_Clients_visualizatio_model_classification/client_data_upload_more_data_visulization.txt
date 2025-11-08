@@ -1,0 +1,9 @@
+1)This example is a great starting point. Would you like me to add options for the user to upload their own data, or perhaps add more advanced metrics and visualizations for each model type
+
+2) show me how to add user data upload functionality
+
+3) what other ways can streamlit create multi-page apps besides a pages/
+directory?
+
+4) what are other metrics and visualizations useful for evaluating regression models?
+

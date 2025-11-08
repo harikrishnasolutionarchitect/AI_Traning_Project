@@ -1,0 +1,63 @@
+Python code for "reasoning programming" can refer to several concepts, from basic conditional logic to more advanced AI-driven reasoning systems.
+
+1. Basic Logical Reasoning (Conditional Statements):
+This involves using if, elif, and else statements to execute different blocks of code based on conditions. This is the foundation of decision-making within programs.
+
+def is_even_or_odd(number):
+    if number % 2 == 0:
+        return "Even"
+#    elif number % 4 == 0:
+#        return "Number has divi by 4"
+    else:
+        return "Odd"
+
+print(is_even_or_odd(4)) # Output: Even
+print(is_even_or_odd(7)) # Output: Odd
+
+---------------
+
+2. Logical Operators:
+Python's and, or, and not operators allow combining or negating conditions for more complex logical expressions.
+Python
+
+# Example: Checking if a person is eligible to vote
+
+def check_eligibility(age, citizenship):
+    if age >= 18 and citizenship == "citizen":
+        return "Eligible to vote"
+    else:
+        return "Not eligible to vote"
+
+print(check_eligibility(20, "citizen"))  # Output: Eligible to vote
+print(check_eligibility(16, "citizen"))  # Output: Not eligible to vote
+
+------------------
+
+3. AI Reasoning Models (e.g., with LLMs):
+In the context of Artificial Intelligence, "reasoning programming" can involve using large language models (LLMs) to perform complex reasoning tasks, often by providing prompts that guide the model to generate logical responses or code. This often involves using APIs from services like OpenAI.
+
+4. 01_text_base - 
+   i) project/01_text_base/dataframe_for_hr_ais.py
+   ii) project/00_Python_basic_releated_to_AI/00_python_Arithmetic_Operators_Built_in_functions_Modules - input_data - inputs.py
+   ii) project/00_Python_basic_releated_to_AI/02_Logic_Implementaion_loops -- Conditions + python-loops 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   

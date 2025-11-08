@@ -1,0 +1,18 @@
+Mutable objects can be changed after creation, while immutable objects cannot be modified and a new object must be created instead
+
+
+1. Using Built-in Immutable Types
+Python includes several built-in immutable types that are well-suited for Streamlit state when the data should not change unexpectedly: 
+
+
+int, float, str, bool: Primitives that are inherently immutable.
+tuple: An ordered collection that is immutable (though the objects inside it can be mutable, such as a list inside a tuple).
+frozenset: An immutable version of a set. 
+
+
+
+----------------- 01_Frozen_Dataclasses.py -----------------
+
+For more complex, structured data, Python's dataclasses with frozen=True are an excellent way to create custom immutable objects
+
+

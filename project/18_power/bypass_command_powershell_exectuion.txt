@@ -1,0 +1,5 @@
+#powershell.exe -executionpolicy bypass -file ".\work_sheet.ps1" 
+
+Set-PSRepository -Name "PSGallery" -InstallationPolicy Trusted
+install-module az -Force
+install-module az -Force -Scope CurrentUser

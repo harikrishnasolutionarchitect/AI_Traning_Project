@@ -1,0 +1,10 @@
+from pandas import pd 
+from matplotlib import plt
+
+hari = pd.read_csv('data/hari.csv')
+hari2 = pd.write_csv('data/hari.txt' rb)
+hari = plt.bar_chart(hari2) 
+
+
+
+print(hari)

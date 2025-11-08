@@ -1,0 +1,34 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Agent Image Stream</title>
+</head>
+<body>
+    <h1>AI Generated Images</h1>
+    <div id="image-container"></div>
+
+    <script>
+        const imageContainer = document.getElementById('image-container');
+        // Create an EventSource to connect to the streaming endpoint
+        const eventSource = new EventSource("/generate_stream");
+
+        eventSource.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+            const imageUrl = data.url;
+
+            // Create an image element and add it to the page
+            const img = document.createElement('img');
+            img.src = imageUrl;
+            img.style.width = '300px';
+            img.style.margin = '10px';
+            imageContainer.appendChild(img);
+        };
+
+        eventSource.onerror = function(err) {
+            console.error("EventSource failed:", err);
+            eventSource.close();
+        };
+    </script>
+</body>
+</html>

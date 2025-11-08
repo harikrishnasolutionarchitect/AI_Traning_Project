@@ -1,0 +1,2 @@
+[server]
+maxUploadSize = 1000  # Sets max upload size to 1000MB (~1GB)

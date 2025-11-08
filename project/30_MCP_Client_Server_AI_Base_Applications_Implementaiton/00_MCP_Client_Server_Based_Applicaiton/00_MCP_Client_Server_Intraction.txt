@@ -1,0 +1,80 @@
+MCP client - Server Communication 
+
+an MCP server and an MCP client is that MCP server provides functionalities by connecting to a diverse range of tools and resources, whereas MCP client leverages these functionalities through an interface
+
+MCP Client :
+-----------------
+MCP client leverages these functionalities through an interface to connect MCP Server 
+
+MCP Server :
+-----------------
+MCP server provides functionalities by connecting to a diverse range of tools and resources.
+
+
+Using Python we are create User Interface (UI) application to connect with multiple MCP Servers:
+-------------------------------------------------------------------------------------------------
+
+Streamlit, a lightweight Python library for data-driven interactive web applications development, accelerates the development cycle and abstracts away frontend frameworks, making it an optimal choice for rapid prototyping and the streamlined deployment of AI-powered tools. Therefore, we are going to use Streamlit to construct our MCP client user interface through a minimal setup, while focusing on connecting to remote MCP servers for exploring diverse AI functionalities
+
+
+###############################################################
+# Project Overview
+###############################################################
+Create an interactive web app prototype where users can enter their topics of interest and choose between two MCP servers—DeepWiki and HuggingFace—that provide relevant resources. DeepWiki specializes in summarizing codebases and GitHub repositories, while the HuggingFace MCP server provides recommendations of open-source datasets and models related to the user’s interested topics. The image below displays the web app’s output for the topic “sentiment analysis”.
+
+API Keys Required:
+------------------------
+URI: https://platform.openai.com/api-keys
+URI: https://huggingface.co/docs/hub/en/security-tokens
+
+Process:
+-----------
+To develop the Streamlit MCP client, we will break it down into the following steps:
+
+1) Set Up Development Environment
+2) Initialize Streamlit App Layout
+3) Get User Inputs
+4) Connect to Remote MCP Servers
+5) Generate Model Responses
+6) Run the Streamlit App
+
+libraries required:
+--------------------
+streamlit
+openai
+
+Installation Process:
+----------------------
+pip install pip install 
+
+For multiple Libraries Installation , we will go for requirements.txt file 
+
+requirements.txt
+pip install -r requirements.txt
+
+
+--------------- Key security ------------------
+Secondly, secure your API Keys using environment variables. When working with LLM providers like OpenAI, you will need to set up an API key. To keep this key confidential, the best practice is to use environment variables to load the API key and avoid hard coding it directly into your script, especially if you plan to share your code or deploy your application. To do this, add your API keys in the .env file using the following format. We will also need Hugging Face API token to access its remote MCP server.
+
+OPENAI_API_KEY="your_openai_api_key_here" 
+HF_API_KEY="your_huggingface_api_key_here" 
+
+--------
+Now, in the script app.py, you can load these variables into your application’s environment using load_dotenv() from the dotenv library. This function reads the key-value pairs from your .env file and makes them accessible via os.getenv().
+
+from dotenv import load_dotenv
+import os
+
+load_dotenv() 
+
+# access HuggingFace API key using os.getenv()
+HF_API_KEY = os.getenv('HF_API_KEY')
+
+---------------------------------
+
+Connect MCP Server and Client
+Before diving into MCP client development, let’s understand the basics of establishing an MCP server-client connection. With the growing popularity of MCP, an increasing number of LLM providers now support MCP client implementation. For example, OpenAI offers a straightforward initialization method using the code below.
+
+from openai import OpenAI
+
+client = OpenAI()

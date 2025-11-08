@@ -1,0 +1,140 @@
+#######################################################################################
+#                 Project Overview
+########################################################################################
+
+
+We will cover the following steps AI/ML Basic Project:
+
+Process:
+--------------
+
+1) Training the Model                     : Develop and save a machine learning model.
+2) Testing Inference                      : Validate the model’s predictions for single and batch inputs.
+3) Building the Streamlit App             : Create an interactive web application.
+4) Writing the Dockerfile                 : Define the container environment for the app.
+5) Building and Running the Docker Image  : Launch the containerized app.
+6) Stopping and Cleaning Docker Resources : Maintain a clean environment.
+
+Implementation Process:
+---------------------------
+
+
+Step 1: Training and Saving the Model
+Start by training your machine learning model. For simplicity, let’s assume you’re working with a regression model trained on a CSV dataset.
+
+Code Snippt:
+------------------
+
+import pandas as pd
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import train_test_split
+import joblib
+
+# Load dataset
+data = pd.read_csv('data.csv')
+X = data.drop(columns=['target'])
+y = data['target']
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+# Train model
+model = RandomForestRegressor()
+model.fit(X_train, y_train)
+# Save model
+joblib.dump(model, 'model.pkl')
+
+
+Step 2: Testing Model Inference
+Validate your model with a simple script for single and batch predictions:
+
+Code Snippt:
+--------------------
+import joblib
+import pandas as pd
+
+# Load model
+model = joblib.load('model.pkl')
+# Single prediction
+sample = pd.DataFrame([[5.1, 3.5, 1.4, 0.2]])  # Example input
+print("Single Prediction:", model.predict(sample))
+# Batch prediction
+batch = pd.read_csv('test_data.csv')
+print("Batch Predictions:", model.predict(batch))
+
+Step 3: Building the Streamlit App
+Streamlit makes it easy to build interactive web apps. Below is an example app.py script:
+
+Code Snippt:
+---------------
+import streamlit as st
+import joblib
+import pandas as pd
+
+# Load model
+model = joblib.load('model.pkl')
+# App title
+st.title("ML Model Deployment")
+# Input options
+st.sidebar.header("Input Features")
+def user_input():
+    feature_1 = st.sidebar.number_input("Feature 1", value=0.0)
+    feature_2 = st.sidebar.number_input("Feature 2", value=0.0)
+    feature_3 = st.sidebar.number_input("Feature 3", value=0.0)
+    feature_4 = st.sidebar.number_input("Feature 4", value=0.0)
+    return pd.DataFrame([[feature_1, feature_2, feature_3, feature_4]])
+input_df = user_input()
+# Display input
+st.write("### Input Features:")
+st.write(input_df)
+# Prediction
+if st.button("Predict"):
+    prediction = model.predict(input_df)
+    st.write("### Prediction:", prediction)
+
+
+Run the application :
+-----------------------
+ python -m str* run app.py 
+
+
+Step 4: Writing the Dockerfile
+Create a Dockerfile to containerize your app:
+
+code Snippt:
+--------------
+
+# Use official Python image
+FROM python:3.9-slim
+
+# Set working directory
+WORKDIR /app
+# Copy project files
+COPY . /app
+# Install dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+# Expose port
+EXPOSE 8501
+# Run the app
+CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+
+
+Step 5: Building and Running the Docker Image
+Build and run the Docker container:
+
+docker build -t ml-model-app .
+docker run -d -p 8501:8501 ml-model-app
+
+Visit http://localhost:8501 in your browser to interact with the app.
+
+
+Step 6: Stopping and Cleaning Docker Resources
+Once done, clean up your Docker environment:
+
+1. Stop the container:
+docker ps 
+docker stop <container_id>
+
+2. Remove the container:
+docker rm <container_id>
+
+3. Remove the Docker image:
+docker rmi ml-model-app

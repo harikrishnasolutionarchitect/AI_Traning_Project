@@ -1,0 +1,16 @@
+################################# Deep Learning ############################################
+
+# 1)   Using a trained deep learning model, you can build a web application(UI) that takes user input and produces a prediction or visualization
+#      based on the model's capabilities.
+# 2)   The application can be built using frameworks like Flask, or Django, Streamlit, or FastAPI for Python, which allow you to create interactive web interfaces easily.
+# 3)   The deep learning model can be integrated into the application to process input data and generate outputs.
+
+# 4)   Build and save your deep learning model: Create and train your model using a framework like TensorFlow/Keras or PyTorch. Once the model is ready, save it to a file (e.g., a .h5 file for Keras or a .pkl file with pickle for simpler models).
+# 5)   Install libraries: streamlit, TensorFlow/Keras or PyTorch, and any other dependencies your model requires.
+# 6)   Load the model in your app: In your Python script (app.py), use Streamlit to load the saved model file. For computationally expensive models, use Streamlit's @st.cache_resource decorator to prevent the model from reloading every time the user interacts with the app.
+
+# 7) Image classification app
+#    Create a simple image classification app where users can upload an image, and the app uses the deep learning model to classify the image and display the result 
+#    To build a basic deep learning web application that classifies an uploaded image using a pre-trained Keras model
+
+# Train and save your Keras model: you can use a pre-trained model like VGG16, ResNet50, or MobileNetV2 for image classification tasks. Save the model to a file (e.g., model.h5).

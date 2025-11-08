@@ -1,0 +1,101 @@
+This is a powerful and flexible setup for building AI applications grounded in your own data. If you'd like to explore how to load data from different sources, like PDFs or websites, I can put together an example for that as well. How about I show you how to load a PDF and use its content for your RAG application 
+
+
+
+
+Here is an example of how you can load data from a PDF and use its content for a Retrieval-Augmented Generation (RAG) application
+
+
+
+1. Set up your environment
+You will need to install libraries for reading PDFs, creating embeddings, and storing them in a vector database. A common combination includes PyPDFLoader from langchain_community and a vector store like ChromaDB or Pinecone
+
+# Install required libraries
+%pip install langchain_community
+%pip install pypdf
+%pip install langchain-chroma
+%pip install openai
+
+
+2. Load and split the PDF document
+Next, load your PDF and split its text into smaller, manageable "chunks." This is a crucial step in RAG, as smaller chunks make it easier to retrieve the most relevant information for a user's query. 
+
+
+from langchain_community.document_loaders import PyPDFLoader
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+
+# Load the PDF file
+loader = PyPDFLoader("path/to/your/document.pdf")
+documents = loader.load()
+
+# Split the document into chunks
+text_splitter = RecursiveCharacterTextSplitter(
+    chunk_size=1000,
+    chunk_overlap=200,
+)
+split_documents = text_splitter.split_documents(documents)
+
+
+
+
+3. Create embeddings and store in a vector database
+Convert the text chunks into numerical vectors using an embedding model (like one from OpenAI). These embeddings are then stored in a vector database, which allows for efficient semantic searches. 
+
+
+from langchain_community.embeddings import OpenAIEmbeddings
+from langchain_community.vectorstores import Chroma
+
+# Initialize the embedding model
+embeddings = OpenAIEmbeddings()
+
+# Store embeddings in a vector store
+vectorstore = Chroma.from_documents(
+    documents=split_documents,
+    embedding=embeddings,
+)
+
+4. Perform a semantic search
+When a user asks a question, the application will convert their query into an embedding, perform a similarity search in the vector database to find the most relevant text chunks, and then pass those chunks to an LLM to generate an answer
+
+# Create a retriever for similarity search
+retriever = vectorstore.as_retriever()
+
+# Conduct a similarity search for a user query
+query = "What are the main findings of this document?"
+docs = retriever.invoke(query)
+
+# Display the retrieved documents
+print(docs)
+
+
+
+
+5. Generate a response with a Large Language Model (LLM)
+Finally, pass the retrieved text chunks along with the user's query to an LLM to generate a coherent and contextually relevant answer.
+
+
+from langchain.chains import RetrievalQA
+from langchain_openai import ChatOpenAI
+
+# Initialize the LLM
+llm = ChatOpenAI(model="gpt-3.5-turbo")
+
+# Create the RAG chain
+qa_chain = RetrievalQA.from_chain_type(llm, retriever=retriever)
+
+# Run the query through the RAG chain
+response = qa_chain.invoke({"query": query})
+print(response)
+
+
+
+
+This is a powerful and flexible setup for building AI applications grounded in your own data. If you'd like to explore how to load data from different sources, like PDFs or websites, I can put together an example for that as well. How about I show you how to load a PDF and use its content for your RAG application?
+
+
+
+Questions:
+
+1) what are other ways to load for RAG?
+2) How does chuck size affect RAG performance
+3) Explain the trade-offs between different embedding models

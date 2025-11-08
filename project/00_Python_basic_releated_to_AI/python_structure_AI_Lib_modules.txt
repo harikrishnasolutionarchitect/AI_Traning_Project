@@ -1,0 +1,171 @@
+##########################
+
+python program structure
+
+#JAVA -- 1000
+#Python - 100 ( libraries, function, methods, class, logic , algorithms, models )
+
+program Structure 
+-----------------
+
+1) libraries section  /Part/aspect / - python - [ numpy,  pandas ]
+2) Inputs define
+3) Initialization section
+4) add, sub, Load, calling, fix, transform, CRUD functions, class etc..
+5) Output[result]
+
+
+
+############################
+1) libraries in python - AI - Stack [ML, DL, NN, AI Agent, Crewai, Quantam]
+
+   Number: 0,1 - mach code Integre-- 1 100  
+
+   NumPy - NumPy is widely used in various fields requiring intensive numerical computation, including data science, machine learning, artificial intelligence, engineering, and scientific research. It is employed for tasks like data analysis, image processing, signal processing, and numerical simulations.
+   pandas - Text base 
+   images - PIL - Python image libraries
+   video  - 
+   matplotlib - visualization 
+   paypy - payments 
+
+ AI [ML, DL, NN, Agent AI] -- html, css, js --- reachjs, nodejs, --- ai-python-code  --- LLM --- speed 
+   OpenCV - open computation vision 
+   Scikit-Image
+   Pillow/PIL - Python Image Library 
+   SciPy - Scikit python 
+   Matplotlib -- Visualization,  bar chat, 
+   SimpleCV
+
+
+
+
+numpy -- Natural Numbers---- [0,1,2,3,4,5,6,7,8,9] - array
+
+100-image
+100-urls
+100-names
+100-password
+100-username
+
+pandas -- Data 
+
+image
+urls
+names
+password
+username
+
+car -- kia, venue, BMW
+
+https://cardekho.com -- 1 months, 2-months 
+
+
+1) libraries section  /Part/aspect / - python -
+2) Inputs define
+3) Initialization section
+4) add, sub,arry, Load, calling, fix, transform, CRUD functions, class etc..
+5) Output[result]
+
+
+
+import numpy as np
+import pandas as pd
+
+
+numbers = np.array[0,1,2,3,4,5,6,7,8,9]
+
+
+print('Natural_Numbers')
+
+
+np.array()
+np.zeros()
+np.ones()
+np.add()
+np.sub()
+np.mul()
+np.cal()
+np.sum()
+np.count()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2) Datascience Lib:
+
+ pip install 
+
+ Keras, 
+ TensorFlow
+ PYTHORCH
+ NumPy
+ LightGBM
+ plotly
+ spaCy
+ XGBoost
+ Scrapy [web crawling]
+ Scipy[Scientific computing]
+ SQLModel [ connect with SQL DB]
+
+3) ML,
+4) NN
+
+
+
+
+
+
+
+
+   

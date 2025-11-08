@@ -1,0 +1,8 @@
+Mutable objects can be changed after creation, while immutable objects cannot be modified and a new object must be created instead
+
+Key Concepts
+Reruns: Every user interaction (like button clicks, text input) causes the entire Python script to rerun from the top.
+Session State: st.session_state is a dictionary that persists values across these reruns for a specific user session.
+Mutability: Python objects like lists ([]), dictionaries ({}), and sets ({}) are mutable, meaning their content can be changed in-place without changing their identity (memory address).
+Initialization Check: The if 'todo_list' not in st.session_state: check ensures the list is only created once per user session on the first run, preventing it from being reset to an empty list on subsequent reruns.
+Modification: The list stored in st.session_state.todo_list can be modified using standard Python list methods (.append(), .pop(), etc.). These changes persist across the script reruns.

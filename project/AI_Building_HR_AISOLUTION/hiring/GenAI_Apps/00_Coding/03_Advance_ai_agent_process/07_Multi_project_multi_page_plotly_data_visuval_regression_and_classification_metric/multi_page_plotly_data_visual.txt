@@ -1,0 +1,8 @@
+Now you have examples for both standard plots and interactive charts. How about I put together a multi-page app to demonstrate both regression and classification metrics in a single project? Would you be interested in that?
+
+
+2) show me how to make a multi-page app
+
+3) how can i visualize feature importance in a regression model using streamlit and plotly?
+
+4) what are oter ways to visualize model performance in streamlit?
